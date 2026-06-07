@@ -1,0 +1,31 @@
+#include "tests/s21_tests.h"
+
+void run_tests(void) {
+  Suite *list_cases[] = {
+      suite_mult_matrix(),      suite_mult_number(),    suite_transpose(),
+      suite_calc_complements(), suite_inverse_matrix(), suite_determinant(),
+      suite_sub_matri(),        suite_sum_matrix(),     suite_eq_matrix(),
+      suite_remove_matrix(),    suite_create_matrix(),  NULL};
+  for (Suite **current_testcase = list_cases; *current_testcase != NULL;
+       current_testcase++) {
+    run_testcase(*current_testcase);
+  }
+}
+
+void run_testcase(Suite *testcase) {
+  static int counter_testcase = 1;
+
+  if (counter_testcase > 0) putchar('\n');
+  counter_testcase++;
+  SRunner *sr = srunner_create(testcase);
+
+  srunner_set_fork_status(sr, CK_NOFORK);
+  srunner_run_all(sr, CK_NORMAL);
+
+  srunner_free(sr);
+}
+
+int main(void) {
+  run_tests();
+  return 0;
+}
